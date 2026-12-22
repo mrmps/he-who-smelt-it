@@ -1,8 +1,10 @@
+<a name="lobby"></a>
+
 # [![He Who Smelt It?](media/he-who-smelt-it.png)](https://mrmps.github.io/he-who-smelt-it/)
 
 <p align="center">
-  I simulated <strong>192 farts in a six-person elevator</strong> to fact-check a childhood accusation.<br>
-  An innocent passenger smelled it first <strong>79 times</strong>.
+  Six passengers. <strong>192 simulated elevator farts.</strong><br>
+  An innocent rider smelled it first <strong>79 times.</strong>
 </p>
 
 <p align="center">
@@ -13,7 +15,7 @@
 
 <p align="center">
   <a href="#where-should-you-stand">Results</a> ·
-  <a href="#would-you-blame-b">The case against B</a> ·
+  <a href="#would-you-blame-b">Case B</a> ·
   <a href="#what-does-a-fart-look-like">Physics</a> ·
   <a href="#run-it-locally">Quickstart</a>
 </p>
@@ -22,7 +24,12 @@
 
 If you want plausible deniability, **avoid the back corners**. In 61 of 64 releases from A or C, the culprit was the first to smell it. One step over at B, that happened just 9 times in 32 rides.
 
-[![Elevator floor plan. Sole first detections by the culprit out of 32 rides per position. Back row A 30, B 9, C 31. Front row D 11, E 14, F 14.](media/positions.png)](output/rides.csv)
+<a href="output/rides.csv">
+  <picture>
+    <source media="(max-width: 650px)" srcset="media/positions-small.png">
+    <img src="media/positions.png" alt="Elevator floor plan. Sole first detections by the culprit out of 32 rides per position. Back row A 30, B 9, C 31. Front row D 11, E 14, F 14.">
+  </picture>
+</a>
 
 <sub>One dot per ride. Each position shows the same 32 cabin setups in the same order. The blue count is how often that passenger alone smelled their own fart first.</sub>
 
@@ -36,7 +43,12 @@ Every nose was a virtual sensor. “Smelled it” means the tracer reached 1 par
 
 B smells it first, then A, then C. The other three smell nothing. Two separate OpenFOAM rides produced that exact story. We kept the same fan, passengers and 100 mL release. Only the culprit changed.
 
-[![Two timelines. When A released the tracer, B detected it at 18.2 seconds, A at 18.4 and C at 27.0. When B released it, B detected it at 14.2, A at 20.0 and C at 20.6.](media/timeline.png)](https://mrmps.github.io/he-who-smelt-it/#compare)
+<a href="https://mrmps.github.io/he-who-smelt-it/#compare">
+  <picture>
+    <source media="(max-width: 650px)" srcset="media/timeline-small.png">
+    <img src="media/timeline.png" alt="Two timelines. When A released the tracer, B detected it at 18.2 seconds, A at 18.4 and C at 27.0. When B released it, B detected it at 14.2, A at 20.0 and C at 20.6.">
+  </picture>
+</a>
 
 The clue was the pause. When A did it, A’s sensor tripped **0.2 seconds** after B’s. When B did it, the gap was **5.8 seconds**. Ask only who smelled it in what order and you lose that clue.
 
@@ -46,7 +58,12 @@ The clue was the pause. When A did it, A’s sensor tripped **0.2 seconds** afte
 
 Here’s a side view through the middle of the elevator. **E** is facing the doors on the left. **B** is standing directly behind E. At zero seconds, E lets one go.
 
-[![OpenFOAM vertical slices 2, 10 and 26 seconds after E releases the tracer. It starts between E and B, curls around E, then spreads through the cabin. Black dots mark the two nose probes.](media/plume.png)](https://mrmps.github.io/he-who-smelt-it/)
+<a href="https://mrmps.github.io/he-who-smelt-it/">
+  <picture>
+    <source media="(max-width: 650px)" srcset="media/plume-small.png">
+    <img src="media/plume.png" alt="OpenFOAM vertical slices 2, 10 and 26 seconds after E releases the tracer. It starts between E and B, curls around E, then spreads through the cabin. Black dots mark the two nose probes.">
+  </picture>
+</a>
 
 <sub>Each square is a 5 cm cell in a vertical slice through the cabin. Black dots mark nose probes. Darker blue means more tracer on a logarithmic scale. The ceiling vent supplies 24 air changes per hour.</sub>
 
@@ -57,10 +74,7 @@ E’s sensor crossed the threshold at **8.8 seconds**. B’s took **24.4 seconds
 
 We solve the incompressible Navier–Stokes equations with buoyancy from temperature differences. In the reference cabin, each passenger gives off 45 W of heat. A ceiling vent blows air down and two low side grilles draw it out. The air carries a tracer with concentration $c$.
 
-$$
-\frac{\partial c}{\partial t} + \mathbf{u}\cdot\nabla c
-= \nabla\cdot(D_{\mathrm{eff}}\nabla c) + S_c
-$$
+$\displaystyle \frac{\partial c}{\partial t} + \mathbf{u}\cdot\nabla c = \nabla\cdot(D_{\mathrm{eff}}\nabla c) + S_c$
 
 The velocity $\mathbf{u}$ moves the tracer, $D_{\mathrm{eff}}$ controls how it spreads and $S_c$ adds 100 mL over the first second. The reference run starts the release 19.6 cm behind the center of the passenger, at 49% of their height.
 
@@ -116,5 +130,5 @@ The [release kit](https://github.com/mrmps/he-who-smelt-it/releases/tag/v1.0.0) 
 Inspired by [Poseidon's Kiss](https://github.com/noclipepe/poseidons-kiss). Cabin dimensions and the high-flow comparison come from [Evaluation of airborne particle exposure for riding elevators](https://pmc.ncbi.nlm.nih.gov/articles/PMC8574099).
 
 <p align="center">
-  <a href="#readme"><img src="media/lobby.png" width="128" alt="Back to lobby"></a>
+  <a href="#lobby"><img src="media/lobby.png" width="128" alt="Back to lobby"></a>
 </p>
