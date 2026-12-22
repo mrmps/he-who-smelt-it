@@ -1,0 +1,13 @@
+{
+  "name": "he-who-smelt-it",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "three": "0.180.0",
+    "fflate": "0.8.2"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1",
+    "esbuild": "0.25.11"
+  }
+}

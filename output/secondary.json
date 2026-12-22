@@ -1,0 +1,471 @@
+{
+  "by_position": {
+    "all": {
+      "n": 192,
+      "sole_first": 109,
+      "tied_first": 4,
+      "other_ahead": 79,
+      "source_missed": 7,
+      "nobody": 0,
+      "all_six": 15,
+      "median_s": 9.200000000000001
+    },
+    "back": {
+      "n": 96,
+      "sole_first": 70,
+      "tied_first": 1,
+      "other_ahead": 25,
+      "source_missed": 6,
+      "nobody": 0,
+      "all_six": 0,
+      "median_s": 9.4
+    },
+    "front": {
+      "n": 96,
+      "sole_first": 39,
+      "tied_first": 3,
+      "other_ahead": 54,
+      "source_missed": 1,
+      "nobody": 0,
+      "all_six": 15,
+      "median_s": 8.7
+    },
+    "A": {
+      "n": 32,
+      "sole_first": 30,
+      "tied_first": 0,
+      "other_ahead": 2,
+      "source_missed": 0,
+      "nobody": 0,
+      "all_six": 0,
+      "median_s": 8.8
+    },
+    "B": {
+      "n": 32,
+      "sole_first": 9,
+      "tied_first": 1,
+      "other_ahead": 22,
+      "source_missed": 6,
+      "nobody": 0,
+      "all_six": 0,
+      "median_s": 12.100000000000001
+    },
+    "C": {
+      "n": 32,
+      "sole_first": 31,
+      "tied_first": 0,
+      "other_ahead": 1,
+      "source_missed": 0,
+      "nobody": 0,
+      "all_six": 0,
+      "median_s": 9.2
+    },
+    "D": {
+      "n": 32,
+      "sole_first": 11,
+      "tied_first": 0,
+      "other_ahead": 21,
+      "source_missed": 0,
+      "nobody": 0,
+      "all_six": 2,
+      "median_s": 7.9
+    },
+    "E": {
+      "n": 32,
+      "sole_first": 14,
+      "tied_first": 1,
+      "other_ahead": 17,
+      "source_missed": 1,
+      "nobody": 0,
+      "all_six": 11,
+      "median_s": 8.8
+    },
+    "F": {
+      "n": 32,
+      "sole_first": 14,
+      "tied_first": 2,
+      "other_ahead": 16,
+      "source_missed": 0,
+      "nobody": 0,
+      "all_six": 2,
+      "median_s": 9.0
+    }
+  },
+  "accuracy_percent": {
+    "first": [
+      57.81,
+      52.08,
+      63.8
+    ],
+    "set_only": [
+      72.92,
+      67.71,
+      78.12
+    ],
+    "set_same_encoding": [
+      69.79,
+      63.54,
+      76.04
+    ],
+    "sequence": [
+      84.9,
+      80.21,
+      89.58
+    ],
+    "silent_naive": [
+      32.29,
+      27.6,
+      36.98
+    ],
+    "silent_aware": [
+      86.46,
+      80.73,
+      91.67
+    ]
+  },
+  "distance": {
+    "farthest_lower": 191,
+    "farthest_higher": 1,
+    "farthest_minimum": 136,
+    "near_first_bystander": 107,
+    "any_bystander": 183
+  },
+  "threshold_sweep": {
+    "0.1": {
+      "first": 58.3,
+      "set_only": 68.8,
+      "set_same_encoding": 69.3,
+      "sequence": 83.3,
+      "silent_naive": 44.3,
+      "silent_aware": 97.9
+    },
+    "1": {
+      "first": 57.8,
+      "set_only": 72.9,
+      "set_same_encoding": 69.8,
+      "sequence": 84.9,
+      "silent_naive": 32.3,
+      "silent_aware": 86.5
+    },
+    "10": {
+      "first": 57.6,
+      "set_only": 68.8,
+      "set_same_encoding": 69.8,
+      "sequence": 69.8,
+      "silent_naive": 11.5,
+      "silent_aware": 60.4
+    }
+  },
+  "order_gain_vs_detected_set": [
+    15.1,
+    9.38,
+    21.35
+  ],
+  "hits_by_source_and_receiver": [
+    [
+      32,
+      22,
+      11,
+      17,
+      9,
+      0
+    ],
+    [
+      29,
+      26,
+      32,
+      1,
+      3,
+      3
+    ],
+    [
+      8,
+      26,
+      32,
+      0,
+      6,
+      14
+    ],
+    [
+      31,
+      12,
+      3,
+      32,
+      26,
+      5
+    ],
+    [
+      23,
+      15,
+      20,
+      28,
+      31,
+      32
+    ],
+    [
+      4,
+      9,
+      32,
+      5,
+      28,
+      32
+    ]
+  ],
+  "first_credit_by_source_and_receiver": [
+    [
+      30.0,
+      2.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      10.5,
+      9.5,
+      12.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      31.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      13.0,
+      0.0,
+      0.0,
+      11.0,
+      8.0,
+      0.0
+    ],
+    [
+      0.0,
+      3.0,
+      0.0,
+      9.0,
+      14.5,
+      5.5
+    ],
+    [
+      0.0,
+      0.0,
+      11.5,
+      0.0,
+      5.5,
+      15.0
+    ]
+  ],
+  "first_by_threshold": {
+    "0.1": {
+      "unique_first": [
+        [
+          29,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          12,
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          31,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          9,
+          8,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          8,
+          16,
+          5
+        ],
+        [
+          0,
+          0,
+          10,
+          0,
+          8,
+          14
+        ]
+      ],
+      "ties": [
+        0,
+        1,
+        0,
+        3,
+        0,
+        0
+      ],
+      "none": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "1": {
+      "unique_first": [
+        [
+          30,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          9,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          31,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          11,
+          7,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          9,
+          14,
+          5
+        ],
+        [
+          0,
+          0,
+          11,
+          0,
+          5,
+          14
+        ]
+      ],
+      "ties": [
+        0,
+        1,
+        0,
+        2,
+        1,
+        2
+      ],
+      "none": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "10": {
+      "unique_first": [
+        [
+          27,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          7,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          26,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          0,
+          0,
+          15,
+          3,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          7,
+          13,
+          9
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          3,
+          18
+        ]
+      ],
+      "ties": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      "none": [
+        4,
+        10,
+        3,
+        2,
+        0,
+        0
+      ]
+    }
+  },
+  "reading_guide": "First matrices use source rows, first probe columns A-F. Accuracy arrays are percent, lower and upper 95% block bootstrap endpoints. Dose is 30 s integrated tracer concentration at each nose. Rows with tied first reports are separated in first_by_threshold."
+}

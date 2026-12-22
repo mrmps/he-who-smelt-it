@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>He Who Smelt It · Who farted in the elevator?</title>
+<meta name="description" content="Six passengers. One fart. Compare simulated plumes and see if the order of detection gives away the culprit.">
+<meta name="theme-color" content="#061321">
+<meta property="og:title" content="He Who Smelt It">
+<meta property="og:description" content="Can you tell who farted in an elevator? Try the 3D simulator.">
+<meta property="og:image" content="https://mrmps.github.io/he-who-smelt-it/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ctext y='34' font-size='34'%3E%F0%9F%92%A8%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050e18;color:#eff6ff;font:14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--cyan:#6ce8dc;--muted:#91a9bc;--line:#203549;--amber:#ffb371}
+button,select,input{font:inherit;color:inherit;accent-color:var(--cyan);cursor:pointer}button,select{background:#132537;border:1px solid #294155;border-radius:9px;padding:8px 13px;font-weight:530;transition:background .16s}button:hover,select:hover{background:#1a354b}button.on{background:#22474f;color:#91fff2;border-color:#326566}button:focus-visible,select:focus-visible{outline:2px solid var(--cyan)}button:disabled{opacity:.4}
+main{max-width:1550px;padding:0 3vw 22px;margin:auto}header,nav,.inline,.flex,.controls,.row,.opts{display:flex;align-items:center;gap:12px}header{justify-content:space-between;padding:23px 0 20px}h1,h2,p{margin:0}h1{font-size:clamp(22px,2.1vw,34px);font-weight:660;letter-spacing:-.045em}h1 span{font-weight:410;color:#8ca5ba;margin-left:10px;font-size:.6em;letter-spacing:0}h2{font-weight:590;font-size:17px;letter-spacing:-.02em}
+nav{gap:4px;background:#091725;padding:4px;border-radius:12px}nav button{background:none;border-color:transparent}.inline{gap:6px}
+#layout{display:grid;grid-template-columns:minmax(0,1fr) 334px;gap:14px}.panel,aside{background:#0b1928;border:1px solid #203446;border-radius:17px;position:relative;min-width:0;overflow:hidden}
+#stage{position:relative;height:clamp(540px,68vh,850px);background:radial-gradient(ellipse at 48% 52%,#152e45,#081624 75%);isolation:isolate}
+#scene,#slice,#labels,#tiles{position:absolute;inset:0;width:100%;height:100%}#scene{touch-action:none;cursor:grab}#scene:active{cursor:grabbing}#labels{pointer-events:none}.id{position:absolute;transform:translate(-50%,-50%);color:#e5f6ff;border:1px solid #52728d;background:#091c30e8;border-radius:50%;display:grid;place-items:center;font:600 12px ui-monospace,monospace;width:24px;height:24px}.id.src{border-color:#ffb376;background:#f2a05c;color:#211206}.id.hit{box-shadow:0 0 0 3px #69ead950;border-color:var(--cyan)}
+.flex{justify-content:space-between}.options{position:absolute;inset:19px 20px auto;pointer-events:none}.options button,.options select{pointer-events:auto}small,.muted,.note{color:var(--muted)}small{font-size:12px}#which{font-size:20px;letter-spacing:-.03em;font-weight:560}#which b{color:var(--amber)}#sub{font:12px ui-monospace,monospace;margin-top:6px}
+#legend{position:absolute;left:20px;bottom:18px;width:190px;color:#b5cfe2;font-size:12px}#ramp{height:6px;border-radius:6px;background:linear-gradient(90deg,#16549c,#13cef6,#8afbef,#ffb63e,#ff5126);margin:6px 0}#ticks{font:11px ui-monospace,monospace}
+#hint{position:absolute;right:19px;bottom:18px;font-size:12px;color:var(--muted)}
+.controls{padding:15px 19px;background:#0d1d2d;gap:14px}#play{background:var(--cyan);color:#072132;width:40px;height:40px;border-radius:50%;border:0;flex:none;display:grid;place-content:center}#time{font:14px ui-monospace,monospace;white-space:nowrap}input{min-width:30px;flex:1}
+aside{padding:19px;display:flex;flex-direction:column;gap:17px}.letters{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}.letters button{padding:8px 0}.letters .on{background:#593721;color:#ffc180;border-color:#9b5d32}
+select{max-width:100%;font-size:13px}.row{gap:10px;height:33px;font-variant-numeric:tabular-nums}.row b{width:15px;text-align:center}.bar{height:5px;border-radius:4px;background:#1b3145;flex:1;overflow:hidden}.bar div{height:100%;border-radius:4px}.val{width:61px;text-align:right;font:13px ui-monospace,monospace}.arrival{width:56px;text-align:right;color:var(--cyan);font:13px ui-monospace,monospace}.row.head{color:#96b0c4;justify-content:space-between;font-size:12px;height:25px}.row.head span{flex:1}.row.head span:last-child{text-align:right}
+#plot{width:100%;height:116px;display:block;cursor:crosshair}.note{font-size:12px;line-height:1.5}#summary{font-size:14px;font-weight:520;margin:0 0 6px}.bottom{margin-top:auto}.bottom button{width:100%;margin-top:12px}footer{display:flex;justify-content:space-between;gap:14px;padding:15px 2px;color:#91a9bc;font-size:12px}footer button{padding:0;color:var(--cyan);background:none;border:none}
+#tiles{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:6px;background:#050e18;pointer-events:none}.tile{border:1px solid #253c50;background:radial-gradient(ellipse,#122c43,#081727 80%);border-radius:14px;position:relative}.title,.stat{position:absolute;left:13px;top:10px;font-weight:550}.title b{color:var(--amber);margin-right:6px}.stat{top:auto;bottom:10px;font-size:12px;color:var(--cyan)}.tile small{position:absolute;right:12px;top:12px}.compare #scene{cursor:pointer}.compare #legend,.compare #hint,.compare .options,.compare #labels,[hidden]{display:none!important}
+dialog{background:#102234;color:#e6f4ff;padding:26px;border:1px solid #39576c;border-radius:18px;max-width:min(560px,95vw);line-height:1.6}dialog::backdrop{background:#010914ad}dialog p{margin-top:13px}dialog code{color:var(--cyan)}a{color:var(--cyan)}
+@media(max-width:980px){#layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr}.measure{grid-row:span 2}h1 span{display:none}#stage{height:570px}}
+@media(max-width:690px){main{padding:0 10px}header{flex-direction:column;align-items:stretch;gap:12px;padding:15px 0}h1 span{display:inline}nav{justify-content:space-between;flex:1}nav button{padding:7px 5px;white-space:nowrap}#env{max-width:36%;padding-left:6px}button,select{padding:7px 9px;font-size:12px}.options{inset:13px 13px auto}#which{font-size:16px}#sub{font-size:10px}#hint{display:none}#legend{left:13px;bottom:13px;font-size:11px;width:155px}.controls{padding:12px;gap:8px}#time{font-size:11px}#stage{height:470px}.compare #stage{height:700px}#tiles{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr)}.title,.stat{font-size:11px;left:8px}.tile small{display:none}aside{display:flex}footer{flex-direction:column}.row{height:30px}.opts{gap:6px}#plot{height:125px}}
+#infer{background:#16403f;color:#a8fff2;border-color:#28595a}
+#rank{font:600 20px ui-monospace,monospace;margin:14px 0 6px;color:#9ee9df}
+#guess table{width:100%;font-size:13px;border-spacing:0;margin-top:12px;font-variant-numeric:tabular-nums}
+#guess td,#guess th{text-align:center;padding:5px;background:#0b1928}
+#guess td:first-child,#guess th:first-child{text-align:left}
+#guess th{color:#a3bdce}
+#guess .inline{margin-top:15px;flex-wrap:wrap}
+#guess .row{height:26px}
+#guess .letters{margin-bottom:12px}
+#guess .letters button{padding:6px}
+#guess{width:540px}
+#guess button{font-size:13px}
+@media(max-width:690px){#guess{padding:16px}#guess table{font-size:11px}#guess td,#guess th{padding:3px}}
+#status:not(:empty){text-align:center;padding:8px 0;color:var(--cyan)}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+</style></head>
+<body><main>
+<header><h1>He Who Smelt It<span>Elevator CFD</span></h1>
+<div class="opts"><nav><button class="on" id="one">3D cabin</button><button id="section">Section</button><button id="six">Six sources</button></nav>
+<select id="env" aria-label="Cabin conditions"></select></div></header>
+<div role="status" id="status"></div><div id="layout"><div class="panel">
+<div id="stage">
+<div id="tiles" hidden></div><canvas id="scene" aria-label="Simulated tracer in the cabin"></canvas><canvas id="slice" hidden></canvas><div id="labels"></div>
+<div class="options flex"><div><div id="which"></div><p class="muted" id="sub"></p></div><div class="inline"><button id="reset">Reset view</button><select id="plane" hidden aria-label="Slice orientation"><option>Vertical</option><option>Horizontal</option></select><select id="quantity" hidden aria-label="Section field"><option>Tracer</option><option>Heat</option><option>Air speed</option></select></div></div>
+<div id="legend"><div id="units">Tracer dilution · ppm</div><div id="ramp"></div><div class="flex" id="ticks"></div></div>
+<div id="hint">Drag to orbit · Scroll to zoom</div>
+</div>
+<div class="controls"><button id="play" aria-label="Play"></button><span id="time"></span><input id="seek" type="range" min="0" max="30" step=".01" aria-label="Seconds after release"><select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+</div>
+<aside>
+<div><div class="flex"><h2>Release from</h2><small id="dose"></small></div><div class="letters" id="sources"></div></div>
+<div class="measure"><div class="flex"><h2>Nose probes</h2><select id="limit" aria-label="Detection threshold in parts per million"><option value=".1">0.1 ppm</option><option selected value="1">1 ppm</option><option value="10">10 ppm</option><option value="50">50 ppm</option></select></div>
+<div class="row head"><span>Passenger</span><span style="text-align:right">ppm now</span><div style="width:56px;text-align:right">First hit</div></div>
+<div id="readings"></div>
+</div>
+<div><div class="flex"><small>Tracer at each nose</small><small>log scale · ppm</small></div><canvas id="plot"></canvas></div>
+<div class="bottom"><div id="summary"></div><p class="note" id="balance"></p><button id="infer">Infer source from order</button><button id="export">Export sensor data ↓</button></div>
+</aside></div>
+<footer><span id="note">Simulated tracer only. A threshold crossing is a sensor event, not a human smell report.</span><div class="inline"><button id="about">Model &amp; assumptions</button> · <a href="https://github.com/mrmps/he-who-smelt-it">GitHub ↗</a></div></footer>
+</main>
+<dialog id="guess"><div class="flex"><h2>Who dealt it?</h2><button id="dismiss">Close</button></div>
+<p id="trial"></p><div id="rank"></div><small id="silent"></small>
+<div class="letters" id="edit"></div><div class="flex"><small>Tap letters to add or remove reports.</small><button id="clear">Clear</button></div>
+<p id="estimate"></p><div id="weights"></div>
+<p class="note">Scores weight similar orders in 192 simulated releases. The estimator sees ties and missing reports, without access to times, airflow, concentration or the actual source. Scores are relative support, not calibrated probabilities.</p>
+<div id="example"><p><strong>Two releases, one order</strong></p><small>OpenFOAM · 1 ppm · first crossings in seconds</small>
+<table><thead><tr><th>Source</th><th>A</th><th>B</th><th>C</th><th>D–F</th><th>Order</th></tr></thead><tbody id="pair"></tbody></table>
+<div class="inline"><button id="lookA">Replay A</button><button id="lookB">Replay B</button></div></div>
+</dialog>
+<dialog id="methods"><div class="flex"><h2>Inside the model</h2><button id="close">Close</button></div>
+<p id="parameters"></p>
+<p><span id="description"></span> Each body blocks air and warms adjacent cells. The pulse adds a conservative tracer, heat and rearward momentum. The dose is the volume of the entire gas mixture. Its dilution in air is shown in parts per million by volume.</p>
+<p>Color is logarithmic in the volume view. The gas is shown through people for visibility. Sections show in-plane air velocity arrows over a single layer of the mesh. Volumes are sampled every 0.4 s and interpolated for replay. OpenFOAM saves the tracer one step before the probe update, so its last image is at 29.96 s. Nose data are sampled every 0.2 s. First hits use the first recorded sample at or above the chosen threshold. A dash means no crossing yet.</p>
+<p>Mixing, posture and emission properties are assumptions. A curved body is approximated with grid cells. The door case prescribes exchange for six seconds. Perception, clothing flow, walking and individual breathing are outside this solver. </p>
+</dialog>
+<script id="lib" type="application/json">__LIB__</script><script id="data" type="application/json">__DATA__</script><script>__APP__</script></body></html>

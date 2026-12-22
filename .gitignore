@@ -1,0 +1,14 @@
+.venv/
+sources/
+node_modules/
+tmp/
+runs/
+__pycache__/
+solver
+.DS_Store
+output/*
+!output/*.json
+!output/*.csv
+!output/first-detector.png
+!output/Six-sources.png
+.ruff_cache/
