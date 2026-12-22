@@ -3,7 +3,7 @@
 # [![He Who Smelt It?](media/he-who-smelt-it.png)](https://mrmps.github.io/he-who-smelt-it/)
 
 <p align="center">
-  Six passengers. <strong>192 simulated elevator farts.</strong><br>
+  6 riders. <strong>192 simulated elevator farts.</strong><br>
   An innocent rider smelled it first <strong>79 times.</strong>
 </p>
 
